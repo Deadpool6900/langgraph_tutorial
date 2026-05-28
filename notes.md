@@ -28,3 +28,15 @@ Reducers : is a function that defines how updates from nodes are applied to the 
 3. Invocation
 4. super Step execution
 
+
+## Adding memory checkpoints
+
+```python
+from langgraph.checkpoint.memory import MemorySaver
+checkpoint  = MemorySaver()
+
+workflow = graph.compile(checkpoint)
+```
+
+& provide config while involing the graph node 
+

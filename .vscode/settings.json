@@ -8,5 +8,6 @@
         "**/__pycache__" :true,
         "**/.venv" :true
         
-    }
+    },
+    "python.languageServer": "Pylance"
 }
