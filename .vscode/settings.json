@@ -6,8 +6,21 @@
         "**/.DS_Store": true,
         "**/Thumbs.db": true,
         "**/__pycache__" :true,
-        "**/.venv" :true
+        "**/.venv" :true,
+        "**/uv.lock" :true
         
     },
-    "python.languageServer": "Pylance"
+    "python.languageServer": "Pylance",
+    "python.defaultInterpreterPath": "${workspaceFolder}/.venv/bin/python",
+    "python.analysis.exclude": ["**/.venv","**/__pycache__"],
+    "files.watcherExclude": {
+        "**/.venv/**": true
+    },
+    "search.exclude": {
+        "**/.venv": true
+    }
+    , "code-runner.executorMap": {
+    "python": "uv run $fileName"
+  },
+  "code-runner.fileDirectoryAsCwd": true
 }
