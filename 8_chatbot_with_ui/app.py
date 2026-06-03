@@ -1,6 +1,6 @@
 from typing import cast
 from langchain_core.messages import HumanMessage
-from server import chatbot
+from server import chatbot ,retrive_all_thred_ids
 import streamlit as st
 from utility import AvailableRoles, ChatSchema, generate_thread_id
 # -----------------------------------------------------------------------
@@ -27,18 +27,26 @@ def load_chat_history(thread_id):
 
 
 # -----------------------------------------------------------------------
-if "msg_history" not in st.session_state:
-    st.session_state["msg_history"] = []
-
 if "thread_id" not in st.session_state:
     st.session_state["thread_id"] = generate_thread_id()
 
 if "chat_threads" not in st.session_state:
-    st.session_state["chat_threads"] = []
+    st.session_state["chat_threads"] = retrive_all_thred_ids()
 
 if "thread_to_title" not in st.session_state:
     st.session_state["thread_to_title"] = []
 
+# Load chat history for current thread from database
+if "msg_history" not in st.session_state:
+    history = load_chat_history(st.session_state["thread_id"])
+    temp_history = []
+    for msg in history:
+        if isinstance(msg, HumanMessage):
+            role = AvailableRoles.USER
+        else:
+            role = AvailableRoles.AI
+        temp_history.append({"role": role, "content": msg.content})
+    st.session_state["msg_history"] = temp_history
 
 add_thread(st.session_state["thread_id"])
 
