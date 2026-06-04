@@ -1,0 +1,11 @@
+GROQ_API_KEY=''
+
+GOOGLE_API_KEY=''
+# GEMINI_API_KEY=''
+
+HF_TOKEN='' 
+
+LANGCHAIN_TRACING_V2=true
+LANGCHAIN_ENDPOINT='https://api.smith.langchain.com'
+LANGCHAIN_API_KEY=''
+LANGCHAIN_PROJECT= 'Langsmith_demo'
