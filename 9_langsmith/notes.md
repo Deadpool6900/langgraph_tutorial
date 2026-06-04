@@ -127,3 +127,13 @@ For each run LangSmith records:
    sayhi = RunnableLambda(sayhi)
 
 ```
+
+### Adding thread id to the trace
+
+```python
+    CONFIG = {
+        "configurable": {"thread_id": st.session_state["thread_id"]},
+        "run_name": "chat_turn",
+        "metadata": {"thread_id": st.session_state["thread_id"]},
+    }
+```

@@ -1,9 +1,12 @@
+import os
 from typing import cast
 from langchain_core.messages import HumanMessage
-from server import chatbot ,retrive_all_thred_ids
+from server import chatbot, retrive_all_thred_ids
 import streamlit as st
 from utility import AvailableRoles, ChatSchema, generate_thread_id
 # -----------------------------------------------------------------------
+
+os.environ["LANGCHAIN_PROJECT"] = "streamlit chatbot"
 
 
 def clear_chat():
@@ -59,7 +62,7 @@ if st.sidebar.button("New Chat"):
 st.sidebar.header("Recents")
 
 for thread_id in reversed(st.session_state["thread_to_title"]):
-    if st.sidebar.button(thread_id["title"],key=thread_id["thread_id"]):
+    if st.sidebar.button(thread_id["title"], key=thread_id["thread_id"]):
         st.session_state["thread_id"] = thread_id["thread_id"]
         history = load_chat_history(thread_id["thread_id"])
 
@@ -92,7 +95,11 @@ for msg in msg_history:
         st.markdown(msg["content"])  # markdown instead of text for formatting
 
 if user_input:
-    CONFIG = {"configurable": {"thread_id": st.session_state["thread_id"]}}
+    CONFIG = {
+        "configurable": {"thread_id": st.session_state["thread_id"]},
+        "run_name": "chat_turn",
+        "metadata": {"thread_id": st.session_state["thread_id"]},
+    }
 
     if not msg_history:
         st.session_state["thread_to_title"][-1]["title"] = user_input.strip()
