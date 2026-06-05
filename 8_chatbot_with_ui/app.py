@@ -81,7 +81,7 @@ for thread_id in reversed(st.session_state["thread_to_title"]):
 msg_history = cast(list[ChatSchema], st.session_state["msg_history"])
 if not msg_history:
     st.markdown(
-        """<h1 style="text-align: center; margin-top: 20vh; color: #FF4D00;">
+        """<h1 style="text-align: center; margin-top: 20vh; color: "#60a5fa";">
       LangGraph Chatboto
     </h1>""",
         unsafe_allow_html=True,
